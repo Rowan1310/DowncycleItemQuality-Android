@@ -1,0 +1,17 @@
+{
+  "Name": "Downcycle Item Quality - Android",
+  "Author": "cardiacman",
+  "Version": "1.1.0",
+  "Description": "Use the Recycling Machine to lower item quality with configurable input and output quantity.",
+  "UniqueID": "cardiacman.DowncycleItemQuality",
+  "EntryDll": "DowncycleItemQuality.dll",
+  "MinimumApiVersion": "4.3.2",
+  "MinimumGameVersion": "1.6.15",
+  "Dependencies": [
+    {
+      "UniqueID": "spacechase0.GenericModConfigMenu",
+      "IsRequired": false
+    }
+  ],
+  "UpdateKeys": []
+}
