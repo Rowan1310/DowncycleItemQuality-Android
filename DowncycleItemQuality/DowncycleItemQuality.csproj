@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <AssemblyName>DowncycleItemQuality</AssemblyName>
+    <RootNamespace>DowncycleItemQuality</RootNamespace>
+
+    <Version>1.1.0</Version>
+    <Authors>cardiacman</Authors>
+    <Company>cardiacman</Company>
+
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+
+    <GamePath Condition="'$(GamePath)' == ''">
+      $(MSBuildThisFileDirectory)../game-libs
+    </GamePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="StardewModdingAPI">
+      <HintPath>$(GamePath)/StardewModdingAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Stardew Valley">
+      <HintPath>$(GamePath)/Stardew Valley.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="StardewValley.GameData">
+      <HintPath>$(GamePath)/StardewValley.GameData.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="MonoGame.Framework">
+      <HintPath>$(GamePath)/MonoGame.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="xTile">
+      <HintPath>$(GamePath)/xTile.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="SMAPI.Toolkit.CoreInterfaces">
+      <HintPath>$(GamePath)/smapi-internal/SMAPI.Toolkit.CoreInterfaces.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckGamePath"
+          BeforeTargets="ResolveReferences"
+          Condition="!Exists('$(GamePath)/StardewModdingAPI.dll')">
+    <Error Text="SMAPI DLL not found. Check the game-libs folder." />
+  </Target>
+</Project>
