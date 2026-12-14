@@ -1,3 +1,4 @@
+
 using StardewModdingAPI;
 
 namespace DowncycleItemQuality;
@@ -17,9 +18,9 @@ public interface IGenericModConfigMenuApi
         Action<int> setValue,
         Func<string> name,
         Func<string>? tooltip = null,
-        int min = int.MinValue,
-        int max = int.MaxValue,
-        int interval = 1,
+        int? min = null,
+        int? max = null,
+        int? interval = null,
         Func<int, string>? formatValue = null,
         string? fieldId = null
     );
