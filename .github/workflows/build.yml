@@ -1,0 +1,55 @@
+name: Build DowncycleItemQuality Android
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Verify game libraries
+        run: |
+          test -f game-libs/StardewModdingAPI.dll
+          test -f "game-libs/Stardew Valley.dll"
+          test -f game-libs/StardewValley.GameData.dll
+          test -f game-libs/MonoGame.Framework.dll
+          test -f game-libs/xTile.dll
+          test -f game-libs/smapi-internal/SMAPI.Toolkit.CoreInterfaces.dll
+
+      - name: Build mod
+        run: |
+          dotnet build \
+            DowncycleItemQuality/DowncycleItemQuality.csproj \
+            --configuration Release \
+            -p:GamePath="${{ github.workspace }}/game-libs"
+
+      - name: Prepare mod package
+        run: |
+          mkdir -p output/DowncycleItemQuality
+
+          cp DowncycleItemQuality/bin/Release/net9.0/DowncycleItemQuality.dll \
+             output/DowncycleItemQuality/
+
+          cp DowncycleItemQuality/manifest.json \
+             output/DowncycleItemQuality/
+
+          cd output
+          zip -r DowncycleItemQuality-Android.zip DowncycleItemQuality
+
+      - name: Upload mod package
+        uses: actions/upload-artifact@v4
+        with:
+          name: DowncycleItemQuality-Android
+          path: output/DowncycleItemQuality-Android.zip
