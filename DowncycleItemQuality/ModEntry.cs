@@ -1,3 +1,4 @@
+
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley.GameData.Machines;
@@ -17,12 +18,25 @@ public sealed class ModEntry : Mod
 
         helper.Events.Content.AssetRequested += OnAssetRequested;
 
-        RegisterConfigMenu(helper);
+        // Wait until all mods have finished initializing.
+        helper.Events.GameLoop.GameLaunched += OnGameLaunched;
 
         Monitor.Log(
             $"Downcycle Item Quality initialized. Item quantity: {Config.ItemQuantity}.",
             LogLevel.Info
         );
+    }
+
+    private void OnGameLaunched(
+        object? sender,
+        GameLaunchedEventArgs e
+    )
+    {
+        // GMCM API is safe to access after all mods are initialized.
+        RegisterConfigMenu(Helper);
+
+        // This event only needs to run once.
+        Helper.Events.GameLoop.GameLaunched -= OnGameLaunched;
     }
 
     private void OnAssetRequested(
@@ -59,7 +73,7 @@ public sealed class ModEntry : Mod
         if (api is null)
         {
             Monitor.Log(
-                "GMCM not found. Using default item quantity: 1.",
+                $"GMCM not found. Using configured item quantity: {Config.ItemQuantity}.",
                 LogLevel.Info
             );
 
