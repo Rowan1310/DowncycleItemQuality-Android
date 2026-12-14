@@ -26,7 +26,7 @@ jobs:
           test -f game-libs/StardewValley.GameData.dll
           test -f game-libs/MonoGame.Framework.dll
           test -f game-libs/xTile.dll
-          test -f game-libs/SMAPI.Toolkit.CoreInterfaces.dll
+          test -f game-libs/smapi-internal/SMAPI.Toolkit.CoreInterfaces.dll
 
       - name: Build mod
         run: |
